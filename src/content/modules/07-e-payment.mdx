@@ -12,76 +12,119 @@ import PaymentFlow from "../../components/diagrams/PaymentFlow.astro";
 
 ## What is E-Payment?
 
-**E-payment** means making or receiving payments **electronically** instead of
-using cash — used in online shopping, bill payment, money transfer and digital
-transactions.
+An **electronic payment (e-payment)** is the transfer of money from payer to payee
+carried out **electronically over a network**, without physical cash or paper. It
+is the financial engine of e-commerce — used in online shopping, bill payment,
+fund transfer and subscriptions. A good e-payment system must be **secure,
+reliable, fast, low-cost, widely accepted and easy to use**, and ideally
+support even very small payments (*micropayments*).
 
 ## Payment through Card System
 
-The most common e-payment method.
+Card payment is the most widely used e-payment method. Explaining the *parties
+and the process* turns a short topic into a full answer.
 
-- **Credit card** — buy now, pay later.
-- **Debit card** — money deducted directly from your bank account.
-- **Smart card** — a chip-based card with stored value or data.
+**Types of card:**
+
+- **Credit card** — the bank extends short-term credit: you *buy now and pay
+  later* (within a billing cycle), up to a credit limit.
+- **Debit card** — the amount is *deducted immediately* from your own bank
+  account, so you spend only what you have.
+- **Smart card** — a card containing a **microchip** that stores value or data
+  securely (e.g. prepaid/stored-value cards); more secure than a magnetic stripe.
+
+**Parties involved:** the **cardholder** (customer), the **merchant** (seller),
+the **payment gateway** (securely passes data online), the **acquiring bank**
+(merchant's bank), the **card network** (Visa/Mastercard/RuPay) and the
+**issuing bank** (customer's bank).
 
 <Figure caption="A card payment: the gateway forwards card details to the bank, which approves or rejects, then money settles to the merchant.">
   <PaymentFlow />
 </Figure>
 
-**How it works:** customer enters card details → payment gateway checks them →
-bank approves or rejects → money is transferred securely.
+**How it works:** the customer enters card details at checkout → the **payment
+gateway** encrypts and forwards them → the request reaches the **issuing bank**
+via the card network → the bank checks validity, funds/credit limit and security
+(OTP) and **approves or rejects** → the result returns to the merchant, and the
+money is later **settled** into the merchant's account.
 
-**Advantages:** fast, convenient, widely accepted. **Disadvantages:** risk of
-card theft/misuse, so security is essential.
+- **Advantages:** fast, convenient, globally accepted, good for online purchases,
+  no need to carry cash.
+- **Disadvantages:** risk of card theft, skimming or misuse; requires strong
+  security (encryption, OTP); possible fraud/chargebacks.
 
 ## E-Cheque
 
-The **electronic version of a paper cheque** — it works like a normal cheque but
-is signed electronically and processed digitally through the banking system.
+An **e-cheque (electronic cheque)** is the **digital equivalent of a paper
+cheque.** It carries the same information — payer, payee, amount, account details
+— but is created, *digitally signed* and transmitted **electronically** through
+the banking network, then cleared between banks without paper moving.
 
-- **Features:** signed electronically, sent over secure networks, faster than
-  paper, suited to business payments.
-- **Advantages:** less paperwork, saves time, easy to track and process.
+- **Features:** signed with a **digital signature** for authenticity, sent over
+  secure networks, cleared faster than paper cheques, and well-suited to
+  **business (B2B) payments** of larger value.
+- **Advantages:** reduces paperwork and handling, saves time, easy to track and
+  process, and keeps the familiar cheque model in electronic form.
 
 ## E-Cash
 
-**Digital money** used for electronic transactions — works like cash in digital
-form, good for small online payments (micropayments).
+**E-cash (electronic/digital cash)** is money represented in **digital form** that
+can be stored electronically and used for online transactions — it behaves like
+cash but travels over networks. It is especially suited to **small payments
+(micropayments)** where card processing would be too costly.
 
-- **Features:** stored electronically, transferred quickly, ideal for online and
-  mobile purchases.
-- **Advantages:** quick payment, no need to carry physical cash.
+- **Features:** stored electronically (in a device or digital wallet), transferred
+  quickly, and usable for online and mobile purchases; can offer anonymity like
+  physical cash.
+- **Advantages:** quick and convenient, no need to carry physical cash, ideal for
+  low-value online and mobile transactions.
 
 ## E-Payment Threats
 
+Because e-payment moves money and sensitive data over networks, it is a prime
+target for attackers.
+
 | Threat | What happens |
 | --- | --- |
-| Hacking | Unauthorised access to payment data |
-| Phishing | Fake sites/messages steal information |
-| Card fraud | Misuse of stolen card details |
-| Identity theft | Stealing personal & banking info |
-| Malware | Harmful software attacks devices/systems |
-| Data breach | Confidential payment data leaked |
+| **Hacking** | Unauthorised access to payment systems or stored data |
+| **Phishing** | Fake sites/emails trick users into revealing card details or passwords |
+| **Card fraud / skimming** | Misuse of stolen or copied card information |
+| **Identity theft** | Stealing personal & banking information to impersonate the victim |
+| **Malware / spyware** | Software that captures keystrokes or payment data on a device |
+| **Data breach** | Confidential payment records leaked from a merchant or bank |
+| **Man-in-the-middle** | An attacker intercepts data in transit between customer and server |
 
 ## Protections Against Threats
 
-- **Encryption** — protects data during transfer.
-- **Secure payment gateway** — ensures safe processing.
-- **OTP / two-factor authentication** — extra layer of security.
-- **CVV & PIN protection** — prevents card misuse.
-- **Firewalls & antivirus** — block attacks.
-- **HTTPS / SSL** — secures the payment website.
-- **User awareness** — never share passwords or OTPs.
+Always pair each threat with its defence:
+
+- **Encryption (SSL/TLS)** — scrambles data in transit so it can't be read if
+  intercepted.
+- **Secure payment gateway** — handles card data in a protected, compliant
+  environment.
+- **OTP / two-factor authentication (2FA)** — a second proof of identity beyond
+  the password.
+- **CVV and PIN protection** — extra secret codes that a thief is less likely to
+  have.
+- **Firewalls and antivirus** — block intrusions and malware.
+- **HTTPS / digital certificates** — confirm the site is genuine and the
+  connection is secure.
+- **PCI-DSS compliance** — an industry security standard for handling card data.
+- **User awareness** — never share passwords or OTPs; check the padlock and URL.
 
 <Callout type="exam">
-**One-line answer:** E-payment means paying electronically using cards,
-e-cheques and e-cash, secured by encryption, OTP and secure gateways against
-fraud.
+**Model one-line answer:** *E-payment is the electronic transfer of money over a
+network using methods such as cards, e-cheques and e-cash, secured by encryption,
+OTP/2FA and secure gateways against threats like hacking, phishing and fraud.*
 </Callout>
 
 ## Quick Revision
 
-- **Card system** = credit / debit / smart card.
-- **E-cheque** = digital cheque · **E-cash** = digital money.
-- **Threats** = hacking, phishing, fraud, identity theft, malware, data breach.
-- **Protections** = encryption, OTP/2FA, secure gateways, HTTPS, firewalls.
+- **Card system** = credit (pay later) / debit (pay now) / smart (chip);
+  parties = cardholder, merchant, gateway, acquirer, network, issuer.
+- **E-cheque** = digitally-signed electronic cheque (good for B2B).
+- **E-cash** = digital money, good for micropayments.
+- **Threats** = hacking, phishing, card fraud, identity theft, malware, data
+  breach.
+- **Protections** = encryption (SSL/TLS), OTP/2FA, secure gateway, HTTPS,
+  firewalls, PCI-DSS, user awareness.

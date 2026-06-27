@@ -14,137 +14,203 @@ import DigitalSignature from "../../components/diagrams/DigitalSignature.astro";
 
 ## Overview of Risk in E-Commerce
 
-E-commerce is fast and convenient, but because it depends on the internet,
-software and digital data, it carries many risks: **data theft, online fraud,
-hacking, identity theft, payment misuse, system failure, fake websites and
-unauthorised access.** Strong security is therefore essential.
+E-commerce is fast and convenient, but because it runs over the **public
+internet** and handles **money and sensitive personal data**, it is exposed to
+many risks. A *risk* is any threat that can cause loss to the customer, the
+business or the payment system. Major risks include **data theft, online fraud,
+hacking, identity theft, payment misuse, system failure, fake/spoofed websites
+and unauthorised access.** Because of these, e-commerce must build in strong
+security from the start — security is a precondition for customer trust, and trust
+is the basis of all online business.
 
 ## Security for E-Commerce
 
-Protecting websites, customer data, transactions and business systems from
-attack or misuse. It matters because customers share personal and banking
-details, businesses store order and payment data, attacks happen fast, and
-trust is everything online.
+**E-commerce security** is the protection of websites, customer data,
+transactions and business systems from attack, theft or misuse. It is needed
+because customers share personal and banking details, businesses store order and
+payment information, transactions happen instantly (so attacks can too), and a
+single breach can destroy reputation.
 
 <Callout type="key">
-**The four security goals (remember as C-I-A-N):**
-**Confidentiality** (only authorised people see data) · **Integrity** (data
-isn't changed illegally) · **Authentication** (verify identity) ·
-**Non-repudiation** (a person can't later deny a transaction).
+**The four goals/dimensions of security (remember as C-I-A-N):**
+**Confidentiality** — only authorised people can read the data;
+**Integrity** — data is not altered illegally in storage or transit;
+**Authentication** — the identities of the parties are verified;
+**Non-repudiation** — a party cannot later deny having made a transaction.
+(Some texts add **Availability** — the system stays up — and **Authorisation** —
+users access only what they're allowed.)
 </Callout>
 
 ## Security Standards
 
-Rules and methods that protect e-commerce systems — ensuring safe communication,
-protecting customer data and building trust.
+**Security standards** are the agreed rules, protocols and best practices that
+protect e-commerce systems and ensure safe communication. They give businesses a
+proven framework to follow, protect customer information and build trust.
 
-Common practices: secure login systems, encrypted communication, secure payment
-gateways, authentication checks, data-protection rules and regular security
-audits. *(SSL/TLS for transport, and PCI-DSS for handling card data, are
-real-world standards worth naming.)*
+Common standards and practices:
+
+- **SSL/TLS** — encrypts data between browser and server (the basis of **HTTPS**).
+- **SET (Secure Electronic Transaction)** — an older protocol designed
+  specifically to secure card payments online.
+- **PCI-DSS** — the Payment Card Industry Data Security Standard for safely
+  handling card data.
+- General practices: secure login systems, encrypted communication, secure
+  payment gateways, authentication checks, data-protection rules and **regular
+  security audits.**
 
 ## Firewall
 
-A **firewall** is a security system that controls traffic between a trusted
-network and an untrusted one (like the internet) — it acts like a **gatekeeper.**
+A **firewall** is a security system — hardware, software or both — that sits
+between a **trusted internal network** and an **untrusted external network** (the
+internet) and **controls the traffic** passing between them according to a set of
+rules. It acts as a **gatekeeper**, examining each packet and allowing safe
+traffic while blocking suspicious or unauthorised traffic.
 
 <Figure caption="The firewall sits at the boundary: safe traffic passes, malicious traffic is blocked.">
   <Firewall />
 </Figure>
 
-- **Functions:** block unwanted traffic, allow safe traffic, prevent
-  unauthorised access, protect internal networks, monitor incoming/outgoing
-  data.
-- **Types:** **hardware firewall** (a physical device) and **software firewall**
-  (installed on a computer/server).
-
-*If a hacker tries to enter the company network, the firewall checks and blocks
-suspicious access.*
+- **Functions:** filter incoming and outgoing traffic, block unauthorised access,
+  allow legitimate traffic, hide and protect the internal network, and monitor/log
+  activity for suspicious patterns.
+- **Types:** **hardware firewall** (a dedicated physical device guarding a whole
+  network) and **software firewall** (installed on an individual computer or
+  server). Firewalls also vary by technique — *packet-filtering*, *stateful
+  inspection* and *proxy/application-level* firewalls.
+- **Example:** if a hacker tries to open an unauthorised connection into the
+  company network, the firewall checks it against its rules and blocks it.
 
 ## Cryptography
 
-Converting readable information into coded form so only authorised people can
-read it — protecting data in transit, hiding payment details and supporting
-secure communication.
+**Cryptography** is the science of converting readable information (**plaintext**)
+into a coded, unreadable form (**ciphertext**) so that only authorised parties can
+read it, and converting it back (decryption) for the intended receiver. It is the
+foundation of almost every other security tool — secure websites, payment systems,
+digital certificates and digital signatures all rely on it.
 
 <Figure caption="Symmetric uses one shared key; asymmetric uses a public key to lock and a private key to unlock.">
   <Cryptography />
 </Figure>
 
-- **Symmetric encryption** — the **same key** encrypts and decrypts (e.g. DES).
-- **Asymmetric encryption** — **two keys**, public and private (e.g. RSA).
+- **Symmetric-key encryption** — the **same secret key** encrypts and decrypts
+  (e.g. **DES, AES**). Fast, but the key must be shared securely, which is its main
+  weakness.
+- **Asymmetric-key (public-key) encryption** — uses a **key pair**, a **public
+  key** and a **private key** (e.g. **RSA**). Data encrypted with the public key
+  can only be decrypted with the matching private key, so keys need not be shared
+  secretly. It is slower, so in practice it is often used *together* with
+  symmetric encryption.
 
-Used in secure websites, payment systems and digital signatures.
+Cryptography delivers **confidentiality** (encryption), and — through digital
+signatures — also **integrity, authentication and non-repudiation.**
 
 ## Key Management
 
-Handling encryption keys safely — since cryptography relies on keys, they must
-be **generated securely, stored safely, shared carefully, changed when needed
-and protected from theft.**
+Cryptography is only as strong as the secrecy of its **keys**, so **key
+management** — the safe handling of keys throughout their life — is critical. If a
+key is stolen, the encryption it protects is broken. Key management covers how keys
+are:
 
-If a key is stolen, the encryption is broken. **Good practice:** use strong
-keys, keep them confidential, rotate them regularly, store them securely and
+- **Generated** securely (strong, random keys),
+- **Distributed/exchanged** safely between parties,
+- **Stored** in protected form,
+- **Used** only by authorised parties,
+- **Rotated/changed** regularly, and
+- **Revoked/destroyed** when compromised or expired.
+
+**Good practices:** use strong keys, keep them confidential, change them
+periodically, store them securely (e.g. hardware security modules) and strictly
 limit who can access them.
 
 ## Password Systems
 
-Used to verify a user's identity before granting access — protecting customer
-accounts, admin systems, payment pages and business records.
+A **password system** verifies a user's identity before granting access, by
+requiring a secret only the genuine user should know. Passwords protect customer
+accounts, admin panels, payment pages and business records.
 
-- **Good password rules:** long and strong, mix letters/numbers/symbols, hard to
-  guess, never shared, changed regularly.
-- **Weaknesses:** can be stolen, guessed, shared carelessly or cracked.
-- **Better protection:** **two-factor authentication, OTPs and biometrics.**
+- **Good password rules:** long and strong; mix of letters, numbers and symbols;
+  not easily guessable (no names/birthdays); never shared; changed regularly.
+- **Weaknesses:** passwords can be **stolen, guessed, shared carelessly,
+  phished or cracked** by brute force — so passwords alone are not enough.
+- **Stronger protection:** **two-factor authentication (2FA)** and **OTPs** (a
+  second factor: something you *have*), and **biometrics** (something you *are* —
+  fingerprint, face). Combining factors greatly improves security.
 
 ## Digital Certificates
 
-An electronic document that **verifies the identity** of a person, website or
-organisation. Issued by a trusted **Certificate Authority (CA).**
+A **digital certificate** is an electronic document that **verifies the identity**
+of a person, website or organisation and binds that identity to a **public key.**
+It is issued and digitally signed by a trusted third party called a **Certificate
+Authority (CA)** (e.g. VeriSign), which vouches for the certificate holder.
 
-- **Contains:** owner's name, **public key**, issuing authority, validity period
-  and other ID details.
-- **Purpose:** proves a website is genuine, supports encryption and builds trust.
-
-*When a site uses HTTPS, it presents a digital certificate.*
+- **Contents:** the owner's name, the owner's **public key**, the issuing CA's
+  name, a serial number, a **validity period**, and the CA's digital signature.
+- **Purpose:** proves a website/party is **genuine** (not an impostor), enables
+  secure encrypted communication, and underpins trust in online transactions.
+- **Example:** when a site uses **HTTPS**, the browser checks the site's digital
+  certificate to confirm it really is who it claims to be before trusting it.
 
 ## Digital Signatures
 
-An electronic method that confirms the **sender's identity** and ensures the
-message **wasn't changed.**
+A **digital signature** is an electronic, cryptographic technique that confirms
+the **identity of the sender** and proves that a message **has not been altered**.
+It is the electronic equivalent of a handwritten signature, but far more secure
+because it is based on public-key cryptography.
 
 <Figure caption="Signed with the sender's private key, verified with their public key — proving authenticity, integrity and non-repudiation.">
   <DigitalSignature />
 </Figure>
 
-- **Functions:** verify sender identity, ensure message integrity, provide
-  **non-repudiation**, and make documents legally valid in many cases.
-- **How it works:** the sender signs with their **private key**; anyone can
-  verify with the matching **public key** — so it relies on asymmetric
-  cryptography (RSA).
-- **vs a handwritten signature:** a handwritten signature can be copied; a
-  digital signature is encryption-based and far more secure.
+**How it works (state these steps — they earn marks):**
+
+1. The sender runs the message through a **hash function** to produce a fixed-size
+   **message digest**.
+2. The sender **encrypts the digest with their *private* key** — this encrypted
+   digest *is* the digital signature — and sends it along with the message.
+3. The receiver **decrypts the signature with the sender's *public* key** to
+   recover the original digest (**Digest A**).
+4. The receiver independently **hashes the received message** to get a fresh
+   digest (**Digest B**).
+5. If **Digest A = Digest B**, the message is **authentic** (only the sender's
+   private key could have signed it), **unaltered** (the hashes match), and the
+   sender **cannot deny** sending it.
+
+- **Functions provided:** authentication, integrity and **non-repudiation**; and
+  it makes electronic documents legally valid in many jurisdictions.
+- **Difference from a handwritten signature:** a handwritten signature can be
+  forged or copied and says nothing about whether the document was changed; a
+  digital signature is mathematically tied to *both* the signer and the exact
+  contents, so any change breaks it.
 
 ## How the Tools Work Together
 
-| Tool | Job |
-| --- | --- |
-| Firewall | Blocks unauthorised network access |
-| Cryptography | Hides sensitive data |
-| Key management | Protects the encryption keys |
-| Passwords / 2FA | Control user access |
-| Digital certificates | Verify identity (genuine site) |
-| Digital signatures | Verify the sender and data integrity |
+A complete e-commerce security system layers these tools — show this as a summary
+table in a long answer:
+
+| Tool | Job | Goal served |
+| --- | --- | --- |
+| Firewall | Blocks unauthorised network access | Availability, confidentiality |
+| Cryptography | Encodes sensitive data | Confidentiality |
+| Key management | Safeguards the encryption keys | Supports all crypto |
+| Passwords / 2FA / biometrics | Control user access | Authentication |
+| Digital certificate | Verifies identity (via a CA) | Authentication |
+| Digital signature | Verifies sender + detects tampering | Integrity, non-repudiation |
 
 **If security is strong:** protected data, less fraud, more trust, legal
-compliance, fewer losses, better brand image.
-**If security is weak:** hacking, financial loss, distrust, legal trouble,
-reputation damage, stolen data and fake transactions.
+compliance, fewer losses and a stronger brand. **If security is weak:** hacking,
+financial loss, customer distrust, legal trouble, reputation damage, stolen data
+and fraudulent transactions.
 
 ## Quick Revision
 
-- **Risk** = hacking, fraud, data theft, system failure.
-- **Goals** = Confidentiality, Integrity, Authentication, Non-repudiation.
-- **Firewall** blocks access · **Cryptography** codes data · **Key management**
-  protects keys · **Passwords/2FA** control access.
-- **Digital certificate** = identity proof (from a CA) · **Digital signature** =
-  sender + integrity proof (private key signs, public key verifies).
+- **Risk** = hacking, fraud, data/identity theft, system failure, fake sites.
+- **Goals (C-I-A-N):** Confidentiality, Integrity, Authentication,
+  Non-repudiation (+ Availability).
+- **Firewall** = gatekeeper between trusted and untrusted networks (hardware/
+  software).
+- **Cryptography** = plaintext ↔ ciphertext; **symmetric** (one key, DES/AES) vs
+  **asymmetric** (key pair, RSA). **Key management** keeps keys safe.
+- **Passwords** + **2FA/OTP/biometrics** = authentication.
+- **Digital certificate** = identity + public key, issued by a **CA**.
+- **Digital signature** = hash → encrypt with **private** key; verify with
+  **public** key → authentication + integrity + non-repudiation.

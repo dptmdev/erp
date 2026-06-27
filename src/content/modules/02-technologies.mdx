@@ -11,148 +11,238 @@ import Figure from "../../components/Figure.astro";
 import NetworkTypes from "../../components/diagrams/NetworkTypes.astro";
 import EdiFlow from "../../components/diagrams/EdiFlow.astro";
 
-## E-Commerce & Networking
+## Relationship Between E-Commerce & Networking
 
-E-commerce only works when computers and devices are connected through a
-**network**. Networking is the communication path through which buyers, sellers,
-banks, delivery systems and websites exchange information.
+E-commerce is, at its core, an exchange of *information* — orders, prices,
+payments, confirmations — between many parties: the customer, the seller, the
+bank, the courier and the warehouse. A **network** is simply the system that
+lets computers and devices communicate and share this information. Therefore
+e-commerce is impossible without networking.
 
 <Callout type="key">
-**Networking is the backbone of e-commerce.** Without it, online shopping,
-payments, order tracking and digital communication would not be possible.
+**Networking is the backbone of e-commerce.** It provides the communication path
+along which buyers, sellers, banks, payment gateways and delivery systems
+exchange data. Remove the network and online shopping, online payment, order
+tracking and digital communication all collapse.
 </Callout>
 
-**Why networking matters:** it connects customers to sellers, transfers orders/
-invoices/payments quickly, links businesses with banks and couriers, and shares
-information in real time. When you order on Amazon, the network carries every
-step — availability check, payment, seller notification and delivery updates.
+**Why networking matters — explain each role in a long answer:**
 
-## Types of Networking Commerce
+- **Connects buyers to sellers** across any distance, removing geographic limits.
+- **Transfers business data quickly** — orders, invoices, payment instructions,
+  confirmations.
+- **Links the supporting players** — banks for payment authorisation, couriers
+  for delivery, suppliers for stock.
+- **Enables real-time information** — live stock levels, live order tracking,
+  instant price updates.
 
-- **B2B** — business sells to business (manufacturer → factory).
-- **B2C** — business sells to consumer (online clothing store).
-- **C2C** — consumer sells to consumer (used phone on OLX).
-- **C2B** — consumer sells to business (freelancer → company).
-- **Intra-business** — inside one organisation over its internal network.
-- **B2G / e-governance** — business deals with government online (GST filing).
+**Worked example.** When you place an order on Amazon or Flipkart: your device
+connects to the internet → the request travels to the company's servers → the
+system checks product availability in the database → your payment is routed to
+the bank and authorised → the seller/warehouse is notified → delivery updates are
+pushed back to you. Every arrow in that chain is a network communication.
+
+## Different Types of Networking Commerce
+
+"Networking commerce" means business activities carried out over network
+connections. The common forms (by who deals with whom):
+
+- **B2B (Business to Business)** — one business sells to another, e.g. a
+  manufacturer selling raw materials to a factory. High value, bulk orders.
+- **B2C (Business to Consumer)** — a business sells directly to the end customer,
+  e.g. an online clothing store. Many small orders.
+- **C2C (Consumer to Consumer)** — a consumer sells to another consumer through a
+  platform, e.g. a used phone on OLX.
+- **C2B (Consumer to Business)** — a consumer provides goods/services to a
+  business, e.g. a freelancer designing for a company.
+- **Intra-business commerce** — activity *inside* one organisation over its
+  internal network, e.g. departments sharing data, internal stock transfers.
+- **B2G / e-governance** — a business or citizen deals with government online,
+  e.g. filing GST returns. *(Full detail in Module 3.)*
 
 ## Internet, Intranet & Extranet
 
-<Figure caption="Same technology, three levels of access — this is the most common exam question of the unit.">
+These three terms use the **same underlying technology (TCP/IP)** but differ in
+**who is allowed access** — that single idea is the key to the answer.
+
+<Figure caption="Same technology, three levels of access — the most common exam question of the unit.">
   <NetworkTypes />
 </Figure>
 
-- **Internet** — a **public, worldwide** network open to everyone. Used for
-  online shopping, payments, ads, support and browsing.
-- **Intranet** — a **private internal** network used inside one organisation;
-  only employees can access it. Used for internal communication, company
-  documents and employee portals.
-- **Extranet** — a **controlled extension of an intranet** that gives access to
-  selected outsiders such as suppliers, dealers or key customers. Used for
-  supplier inventory access, order tracking and partner collaboration.
+### Internet
+A **public, global** network connecting millions of computers worldwide; open to
+everyone. In e-commerce it is used for online shopping, digital payments,
+advertising, customer support and browsing product information. It is the medium
+through which the business reaches the *general public*.
+
+### Intranet
+A **private, internal** network used *within* a single organisation, protected
+from outsiders (typically behind a firewall); only employees can access it. Used
+for internal communication, sharing company documents, employee/HR portals and
+internal order management. It serves the *inside* of the company.
+
+### Extranet
+A **controlled extension of an intranet** that grants access to *selected*
+outsiders — suppliers, dealers, distributors or key customers — usually via
+secure logins. Used for supplier access to inventory data, customer order
+tracking, dealer communication and partner collaboration. It is the bridge for
+*trusted external partners* and is central to B2B e-commerce.
 
 <Callout type="exam">
-Remember the one-liners: **Internet = public · Intranet = private internal ·
-Extranet = private with limited outside access.**
+Memorise the one-liners and the access idea: **Internet = public (everyone) ·
+Intranet = private, internal (employees only) · Extranet = private with limited
+outside access (selected partners).** A comparison table on Scope / Users /
+Access / Use scores well.
 </Callout>
 
 ## EDI Systems
 
 **EDI (Electronic Data Interchange)** is the **computer-to-computer exchange of
-business documents in a standard electronic format** — no paper, no re-typing.
+standard business documents** between organisations, in a structured electronic
+format — *without paper and without manual re-entry.* One company's application
+produces a document (say a purchase order); EDI software translates it into an
+agreed standard format; it travels to the partner; their software translates it
+back and processes it automatically.
 
 <Figure caption="An EDI document travels from one company's software to another's, translated into a shared standard on the way.">
   <EdiFlow />
 </Figure>
 
-**Documents exchanged:** purchase orders, invoices, shipping notices, payment
-details, stock information.
+- **Documents exchanged:** purchase orders, invoices, shipping/dispatch notices,
+  payment advices, stock reports.
+- **Advantages:** saves time (instant transfer), removes paperwork, reduces
+  errors (no re-typing), lowers cost, speeds up processing, and enables
+  automation. Heavily used in B2B, supply chains, banking, logistics and retail.
 
-**Advantages:** saves time, reduces paperwork, lowers cost, fewer errors,
-faster processing, enables automation. Widely used in B2B, supply chains,
-banking, logistics and retail. *(Full detail in Module 10.)*
+*(EDI is examined in full — benefits, model, protocols, encryption — in
+Module 10.)*
 
 ## Wireless Application Protocol (WAP)
 
-**WAP** is a technical standard that lets mobile and handheld devices access
-internet services over wireless networks.
+**WAP** is a technical *standard* (a set of communication protocols) that allows
+mobile and other handheld devices to access internet services and web content
+over wireless networks. It was created because early mobile phones had small
+screens, slow connections and limited memory, so ordinary web pages would not
+work on them.
 
-- Designed for mobile devices and small screens.
-- Uses less data; supports basic internet services.
-- Used for browsing simple pages and mobile services on older phones.
+- **Features:** designed for mobile devices and small screens; uses little
+  bandwidth; pages are written in a lightweight markup (WML) instead of full
+  HTML; works over wireless networks.
+- **Uses:** browsing simplified pages, checking messages, using basic mobile
+  services and accessing information on older/feature phones.
+- **Relevance today:** modern smartphones with 4G/5G and full browsers have
+  largely replaced WAP, but it was the important first step that made the
+  *mobile web* — and therefore m-commerce — possible.
 
 ## Handheld Devices
 
-Portable devices you can hold and use for computing or communication —
-**smartphones, tablets, PDAs, handheld scanners, mobile payment devices.**
+Portable electronic devices small enough to be held and operated in the hand,
+used for computing and communication. **Examples:** smartphones, tablets, PDAs
+(personal digital assistants), handheld barcode scanners and mobile
+point-of-sale / payment devices.
 
-In e-commerce they let users shop, pay, track orders, use apps and receive
-notifications — making commerce possible **anywhere, anytime.**
+**Role in e-commerce:** they let users shop online, make payments, track orders,
+use shopping apps and receive notifications — *anywhere and anytime*. They also
+power the seller side: warehouse staff scan stock, delivery agents update status,
+and shopkeepers accept card/UPI payments on portable terminals. By freeing
+commerce from a desktop computer, handheld devices are the foundation of
+mobile commerce.
 
 ## Mobility & Commerce (M-Commerce)
 
-**Mobility in commerce** means doing business *while moving*, using mobile
-devices and wireless internet — this is **mobile commerce (m-commerce)**.
+**Mobility in commerce** means conducting business activities *while on the move*,
+using mobile devices and wireless internet. When commerce is done specifically
+through mobile devices it is called **mobile commerce (m-commerce)** — a major
+subset of e-commerce.
 
-*Examples:* ordering food, paying by UPI, booking tickets, checking a bank
-balance on the phone. **Benefits:** anytime access, anywhere transactions,
-faster decisions, better convenience.
+- **Examples:** ordering food, paying by UPI/wallet, booking tickets, mobile
+  banking, in-app shopping.
+- **Benefits:** anytime access, anywhere transactions, faster decisions, location
+  awareness (offers based on where you are), and greater convenience — which is
+  why most e-commerce traffic is now mobile.
+- **Special features m-commerce adds over plain e-commerce:** *ubiquity* (always
+  with the user), *localisation* (GPS-based services), *personalisation* and
+  *instant connectivity*.
 
 ## Mobile Computing
 
-Using portable devices and wireless communication to access data, applications
-and services without being tied to one fixed location.
+**Mobile computing** is the broader technology of using portable devices plus
+wireless communication to access data, applications and services *without being
+tied to a fixed physical location.* M-commerce is one application of it.
 
-- **Components:** mobile hardware, wireless networks, software apps, cloud/server
-  access.
-- **Uses:** shopping apps, digital wallets, mobile banking, GPS delivery
-  tracking. *A delivery agent receiving orders and updating status on an app is
-  mobile computing in action.*
+- **Main components:** **mobile hardware** (phones, tablets), **mobile software**
+  (apps, mobile OS), **wireless networks** (the communication link), and
+  **back-end/cloud servers** (where data and apps live).
+- **Uses in e-commerce:** shopping apps, digital wallets, mobile banking and
+  GPS-based delivery tracking.
+
+*Example:* a delivery executive uses a mobile app to receive assigned orders,
+navigate by GPS and update each delivery's status in real time — that is mobile
+computing supporting e-logistics.
 
 ## Wireless Web
 
-Accessing the internet through wireless communication instead of cables —
-**Wi-Fi, 4G, 5G, Bluetooth, mobile data.** It supports mobile shopping, online
-payments, real-time communication and location-based services.
+The **wireless web** is access to the internet through wireless communication
+instead of physical cables. Enabling technologies include **Wi-Fi, 4G, 5G,
+Bluetooth and mobile data networks.**
+
+**Importance in e-commerce:** it supports mobile shopping, online payments,
+real-time communication and location-based services — letting a customer browse
+and buy while travelling. The spread of cheap, fast wireless data is a major
+reason e-commerce has grown so rapidly.
 
 ## Web Security
 
-Protecting websites, online data and users from unauthorised access, hacking,
-fraud and other cyber threats. E-commerce sites hold personal info, passwords,
-card details and order history — weak security means data theft.
+**Web security** is the protection of websites, online data and users from
+unauthorised access, hacking, fraud and other cyber threats. It is critical
+because e-commerce sites handle **personal information, passwords, card details,
+payment records and order history** — all attractive to attackers. Weak security
+means stolen data, financial loss and, fatally, loss of customer trust.
 
-- **Common threats:** hacking, phishing, malware, password theft, fake
-  websites, data breaches.
-- **Security methods:** SSL/TLS encryption, strong passwords, two-factor
-  authentication, firewalls, antivirus, secure payment gateways, backups.
+- **Common threats:** hacking, phishing, malware, password theft, fake/spoofed
+  websites and data breaches.
+- **Security methods:** **SSL/TLS encryption** (the basis of HTTPS), strong
+  passwords, **two-factor authentication (OTP)**, **firewalls**, antivirus,
+  **secure payment gateways**, and regular backups.
 
 <Callout type="tip">
-**"https" with a padlock** means the connection uses SSL/TLS encryption and is
-safer than plain "http". *(Security tools are covered in depth in Module 11.)*
+**"https" with a padlock** means the connection is protected by **SSL/TLS
+encryption**, so data sent between the browser and the server is scrambled and
+safe from eavesdroppers. Plain "http" is not encrypted. *(Cryptography, digital
+certificates and signatures are covered in depth in Module 11.)*
 </Callout>
 
 ## Infrastructure Requirement for E-Commerce
 
-The basic setup needed to run e-commerce smoothly:
+"Infrastructure" is the complete set of resources needed to run e-commerce
+smoothly. A long answer should list each category with examples and a line on
+why it matters.
 
-| Layer | Examples |
-| --- | --- |
-| Hardware | Computers, servers, routers, smartphones, scanners, storage |
-| Software | Website platform, database, payment & inventory software, security tools |
-| Network | Internet connection, LAN/WAN, wireless, cloud access |
-| Human resources | IT staff, support, warehouse staff, delivery partners, management |
-| Security | Firewalls, encryption, authentication, backups, fraud detection |
-| Logistics | Warehouse, packaging, delivery, tracking, returns |
+| Layer | Examples | Why it's needed |
+| --- | --- | --- |
+| **Hardware** | Computers, servers, routers, smartphones, scanners, storage | Physical machines that run and connect the system |
+| **Software** | Website/e-commerce platform, database, payment software, inventory & security software | Runs the store and processes data |
+| **Network** | Internet connection, LAN/WAN, wireless, cloud access | Carries data between all parties |
+| **Human resources** | IT staff, customer support, warehouse staff, delivery partners, management | People who operate and manage the system |
+| **Security systems** | Firewalls, encryption, authentication, backups, fraud detection | Protect data, money and trust |
+| **Logistics support** | Warehouse, packaging, delivery fleet, tracking, returns handling | Physically fulfil the orders |
 
-Without proper infrastructure a site becomes slow, unsafe, unreliable or unable
-to handle customers.
+**Why it matters:** without proper infrastructure an e-commerce site becomes
+slow, insecure, unreliable, or simply unable to handle customer volume — and any
+one weak layer (e.g. poor logistics) can sink an otherwise good business.
 
 ## Quick Revision
 
-- E-commerce depends on **networking**.
-- **Internet** public · **Intranet** private · **Extranet** limited private.
-- **EDI** = electronic exchange of business documents.
-- **WAP** = wireless/mobile web access; **m-commerce** = commerce on mobile.
-- **Web security** protects customer trust (SSL/TLS, 2FA, firewalls).
+- E-commerce depends on **networking** as its backbone.
+- **Internet** = public · **Intranet** = private internal (employees) ·
+  **Extranet** = private with limited partner access. (Same TCP/IP, different
+  *access*.)
+- **EDI** = computer-to-computer exchange of standard business documents.
+- **WAP** = standard for wireless/mobile web access (small screens, low data).
+- **Handheld devices + mobile computing → m-commerce** (ubiquity, localisation,
+  convenience).
+- **Wireless web** = internet via Wi-Fi/4G/5G/Bluetooth.
+- **Web security** protects data and trust (SSL/TLS, 2FA/OTP, firewalls, secure
+  gateways).
 - **Infrastructure** = hardware + software + network + people + security +
   logistics.
