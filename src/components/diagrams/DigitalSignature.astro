@@ -1,0 +1,68 @@
+---
+// Digital signature: signed with the sender's PRIVATE key, verified with the
+// matching PUBLIC key. This is a high-value diagram to reproduce in the exam.
+---
+<svg viewBox="0 0 720 400" role="img"
+  aria-label="The sender hashes the message and encrypts the digest with their private key to make a signature. The receiver decrypts the signature with the sender's public key and compares it to a fresh hash of the message.">
+  <defs>
+    <marker id="ds-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+  <style>
+    .ds-box { fill: var(--bg-sidebar); stroke: var(--border-strong); stroke-width: 1.5; }
+    .ds-sig { fill: var(--bg-accent-soft); stroke: var(--accent); }
+    .ds-t { font-size: 12.5px; font-weight: 650; fill: var(--text); }
+    .ds-lab { font-size: 11px; fill: var(--text-soft); }
+    .ds-head { font-size: 13px; font-weight: 800; }
+    .ds-line { stroke: var(--accent); stroke-width: 2; fill: none; }
+  </style>
+
+  <!-- ===== SENDER ===== -->
+  <text x="24" y="30" class="ds-head" fill="var(--d-blue)">① SENDER — signs with PRIVATE key</text>
+  <rect class="ds-box" x="24"  y="48" width="110" height="48" rx="10"/>
+  <text x="79"  y="77" text-anchor="middle" class="ds-t">Message</text>
+  <rect class="ds-box" x="214" y="48" width="110" height="48" rx="10"/>
+  <text x="269" y="71" text-anchor="middle" class="ds-t">Digest</text>
+  <text x="269" y="87" text-anchor="middle" class="ds-lab">(hash)</text>
+  <rect class="ds-box ds-sig" x="470" y="48" width="150" height="48" rx="10"/>
+  <text x="545" y="77" text-anchor="middle" class="ds-t">Digital Signature</text>
+
+  <path class="ds-line" d="M134 72 H212" marker-end="url(#ds-arr)"/>
+  <text x="173" y="40" text-anchor="middle" class="ds-lab">hash</text>
+  <path class="ds-line" d="M324 72 H468" marker-end="url(#ds-arr)"/>
+  <text x="396" y="34" text-anchor="middle" class="ds-lab">encrypt with</text>
+  <text x="396" y="46" text-anchor="middle" class="ds-lab" style="font-weight:700;fill:var(--d-green)">🔑 sender's PRIVATE key</text>
+
+  <!-- ===== transmission ===== -->
+  <line x1="20" y1="150" x2="700" y2="150" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <path class="ds-line anim-flow" d="M360 110 V190" marker-end="url(#ds-arr)"/>
+  <text x="375" y="148" class="ds-lab" style="font-style:italic">
+    transmitted over the internet:  Message  +  Digital Signature
+  </text>
+
+  <!-- ===== RECEIVER ===== -->
+  <text x="24" y="232" class="ds-head" fill="var(--d-purple)">② RECEIVER — verifies with PUBLIC key</text>
+
+  <rect class="ds-box" x="24"  y="252" width="120" height="46" rx="10"/>
+  <text x="84"  y="280" text-anchor="middle" class="ds-t">Message</text>
+  <rect class="ds-box" x="224" y="252" width="110" height="46" rx="10"/>
+  <text x="279" y="280" text-anchor="middle" class="ds-t">Digest B</text>
+  <path class="ds-line" d="M144 275 H222" marker-end="url(#ds-arr)"/>
+  <text x="183" y="245" text-anchor="middle" class="ds-lab">hash</text>
+
+  <rect class="ds-box ds-sig" x="24"  y="318" width="120" height="46" rx="10"/>
+  <text x="84"  y="346" text-anchor="middle" class="ds-t">Signature</text>
+  <rect class="ds-box" x="224" y="318" width="110" height="46" rx="10"/>
+  <text x="279" y="346" text-anchor="middle" class="ds-t">Digest A</text>
+  <path class="ds-line" d="M144 341 H222" marker-end="url(#ds-arr)"/>
+  <text x="183" y="312" text-anchor="middle" class="ds-lab" style="fill:var(--d-blue)">decrypt 🔓 public key</text>
+
+  <!-- compare -->
+  <rect x="410" y="276" width="290" height="64" rx="12"
+    fill="color-mix(in srgb, var(--d-green) 13%, var(--bg-elevated))" stroke="var(--d-green)" stroke-width="1.6"/>
+  <text x="555" y="302" text-anchor="middle" class="ds-t" style="fill:var(--d-green)">Digest A  =  Digest B ?</text>
+  <text x="555" y="324" text-anchor="middle" class="ds-lab">✓ if equal → authentic, unaltered, non-repudiable</text>
+  <path class="ds-line" d="M334 282 C370 282 380 300 408 304" marker-end="url(#ds-arr)" style="stroke:var(--d-green)"/>
+  <path class="ds-line" d="M334 334 C370 334 380 318 408 314" marker-end="url(#ds-arr)" style="stroke:var(--d-green)"/>
+</svg>

@@ -269,6 +269,33 @@ a:hover { text-decoration: underline; }
   border-radius: 14px; box-shadow: var(--shadow);
 }
 .figure svg { display: block; width: 100%; height: auto; }
+
+/* Subtle, meaningful motion inside diagrams. The global reduced-motion rule
+   above neutralises these for users who prefer no animation. */
+.anim-flow {
+  stroke-dasharray: 7 7;
+  animation: flow-march 0.9s linear infinite;
+}
+@keyframes flow-march { to { stroke-dashoffset: -14; } }
+
+.anim-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: soft-pulse 2.6s ease-in-out infinite;
+}
+@keyframes soft-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* a travelling packet/dot along a path */
+.anim-travel { animation: travel-x 2.2s ease-in-out infinite; }
+@keyframes travel-x {
+  0% { transform: translateX(0); opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translateX(var(--travel, 120px)); opacity: 0; }
+}
 .figure__cap {
   margin: 0.7rem 0.2rem 0.3rem; font-size: 0.85rem; color: var(--text-faint);
   text-align: center;

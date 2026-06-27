@@ -1,0 +1,47 @@
+---
+// The three layers that make up any e-commerce system.
+---
+<svg viewBox="0 0 640 320" role="img"
+  aria-label="E-commerce has three layers: front-end the customer sees, back-end that processes orders, and the infrastructure underneath.">
+  <defs>
+    <marker id="fw-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="var(--text-faint)"/>
+    </marker>
+  </defs>
+  <style>
+    .fw-layer { stroke-width: 1.6; }
+    .fw-h { font-size: 15px; font-weight: 700; }
+    .fw-i { font-size: 12px; fill: var(--text-soft); }
+    .fw-cust { font-size: 13px; font-weight: 650; fill: var(--text); }
+    .fw-conn { stroke: var(--text-faint); stroke-width: 2; fill: none; }
+  </style>
+
+  <!-- customer -->
+  <circle cx="320" cy="34" r="20" fill="var(--bg-accent-soft)" stroke="var(--accent)" stroke-width="1.8" class="anim-pulse"/>
+  <path d="M320 26a6 6 0 1 1 0 12 6 6 0 0 1 0-12M308 48c0-7 5-10 12-10s12 3 12 10"
+    fill="none" stroke="var(--accent)" stroke-width="1.8"/>
+  <text x="356" y="38" class="fw-cust">Customer</text>
+  <path class="fw-conn" d="M320 56 V78" marker-end="url(#fw-arr)"/>
+
+  <!-- Front-end -->
+  <rect class="fw-layer" x="40" y="82" width="560" height="58" rx="12"
+    fill="var(--bg-accent-soft)" stroke="var(--d-blue)"/>
+  <text x="60" y="106" class="fw-h" fill="var(--d-blue)">Front-end</text>
+  <text x="60" y="126" class="fw-i">Websites · mobile apps · marketplaces — what the customer sees</text>
+
+  <path class="fw-conn" d="M320 140 V160" marker-end="url(#fw-arr)"/>
+
+  <!-- Back-end -->
+  <rect class="fw-layer" x="40" y="164" width="560" height="58" rx="12"
+    fill="color-mix(in srgb, var(--d-green) 12%, var(--bg-elevated))" stroke="var(--d-green)"/>
+  <text x="60" y="188" class="fw-h" fill="var(--d-green)">Back-end</text>
+  <text x="60" y="208" class="fw-i">Order processing · payments · inventory · logistics</text>
+
+  <path class="fw-conn" d="M320 222 V242" marker-end="url(#fw-arr)"/>
+
+  <!-- Infrastructure -->
+  <rect class="fw-layer" x="40" y="246" width="560" height="58" rx="12"
+    fill="color-mix(in srgb, var(--d-purple) 12%, var(--bg-elevated))" stroke="var(--d-purple)"/>
+  <text x="60" y="270" class="fw-h" fill="var(--d-purple)">Infrastructure</text>
+  <text x="60" y="290" class="fw-i">Networks · servers · databases · security</text>
+</svg>

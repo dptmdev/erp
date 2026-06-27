@@ -1,0 +1,46 @@
+---
+// The channels e-marketing uses to reach the customer.
+---
+<svg viewBox="0 0 640 250" role="img"
+  aria-label="E-marketing reaches the customer through many channels: website and SEO, social media, email, online ads, and tele-marketing by phone.">
+  <style>
+    .mk-spoke { stroke: var(--accent); stroke-width: 1.6; opacity: 0.5; }
+    .mk-ch { stroke-width: 1.5; }
+    .mk-t { font-size: 12px; font-weight: 600; fill: var(--text); }
+    .mk-core { fill: var(--bg-accent-soft); stroke: var(--accent); stroke-width: 2.2; }
+    .mk-coret { font-size: 13px; font-weight: 800; fill: var(--accent); }
+  </style>
+
+  <!-- spokes -->
+  <g class="mk-spoke">
+    <line x1="320" y1="125" x2="110" y2="50"/>
+    <line x1="320" y1="125" x2="110" y2="200"/>
+    <line x1="320" y1="125" x2="320" y2="38"/>
+    <line x1="320" y1="125" x2="530" y2="50"/>
+    <line x1="320" y1="125" x2="530" y2="200"/>
+  </g>
+
+  <!-- centre -->
+  <circle cx="320" cy="125" r="46" class="mk-core anim-pulse"/>
+  <text x="320" y="121" text-anchor="middle" class="mk-coret">Customer</text>
+  <text x="320" y="139" text-anchor="middle" class="mk-coret" style="font-size:10px;font-weight:600;fill:var(--text-soft)">reached anywhere</text>
+
+  <!-- channels -->
+  <g>
+    <rect class="mk-ch" x="20"  y="26"  width="160" height="44" rx="10" fill="var(--bg-sidebar)" stroke="var(--d-blue)"/>
+    <text x="100" y="53"  text-anchor="middle" class="mk-t">Website &amp; SEO</text>
+
+    <rect class="mk-ch" x="20"  y="178" width="160" height="44" rx="10" fill="var(--bg-sidebar)" stroke="var(--d-green)"/>
+    <text x="100" y="205" text-anchor="middle" class="mk-t">Social media</text>
+
+    <rect class="mk-ch" x="240" y="14"  width="160" height="40" rx="10" fill="var(--bg-sidebar)" stroke="var(--d-amber)"/>
+    <text x="320" y="39"  text-anchor="middle" class="mk-t">Email campaigns</text>
+
+    <rect class="mk-ch" x="460" y="26"  width="160" height="44" rx="10" fill="var(--bg-sidebar)" stroke="var(--d-purple)"/>
+    <text x="540" y="53"  text-anchor="middle" class="mk-t">Online ads</text>
+
+    <rect class="mk-ch" x="460" y="178" width="160" height="44" rx="10" fill="var(--bg-sidebar)" stroke="var(--d-red)"/>
+    <text x="540" y="200" text-anchor="middle" class="mk-t">Tele-marketing</text>
+    <text x="540" y="215" text-anchor="middle" class="mk-t" style="font-size:10px;font-weight:500;fill:var(--text-soft)">(phone)</text>
+  </g>
+</svg>

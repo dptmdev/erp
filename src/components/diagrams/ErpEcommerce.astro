@@ -1,0 +1,52 @@
+---
+// How an online order flows from the e-commerce front-end into ERP's back-end.
+---
+<svg viewBox="0 0 720 300" role="img"
+  aria-label="A customer orders on the e-commerce front-end; the order passes to the ERP back-end which checks inventory, bills, updates finance and ships; confirmation flows back to the customer.">
+  <defs>
+    <marker id="ee-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="var(--accent)"/>
+    </marker>
+    <marker id="ee-arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="var(--d-green)"/>
+    </marker>
+  </defs>
+  <style>
+    .e-front { fill: var(--bg-accent-soft); stroke: var(--d-blue); stroke-width: 1.6; }
+    .e-erp { fill: color-mix(in srgb, var(--d-green) 9%, var(--bg-elevated)); stroke: var(--d-green); stroke-width: 1.8; }
+    .e-mod { fill: var(--bg-sidebar); stroke: var(--border-strong); stroke-width: 1.3; }
+    .e-h { font-size: 13px; font-weight: 700; }
+    .e-t { font-size: 11.5px; font-weight: 600; fill: var(--text); }
+    .e-s { font-size: 11px; fill: var(--text-soft); }
+  </style>
+
+  <!-- Front-end -->
+  <rect class="e-front" x="14" y="90" width="170" height="120" rx="14"/>
+  <text x="99" y="116" text-anchor="middle" class="e-h" fill="var(--d-blue)">E-Commerce</text>
+  <text x="99" y="134" text-anchor="middle" class="e-h" fill="var(--d-blue)">front-end</text>
+  <text x="99" y="160" text-anchor="middle" class="e-s">customer · website</text>
+  <text x="99" y="176" text-anchor="middle" class="e-s">/ app · cart</text>
+  <text x="99" y="196" text-anchor="middle" class="e-s">places the order</text>
+
+  <!-- ERP back-end -->
+  <rect class="e-erp" x="300" y="34" width="406" height="232" rx="16"/>
+  <text x="503" y="58" text-anchor="middle" class="e-h" fill="var(--d-green)">ERP back-end · one shared database</text>
+
+  <rect class="e-mod" x="320" y="74"  width="170" height="44" rx="9"/>
+  <text x="405" y="101" text-anchor="middle" class="e-t">Materials / Inventory check</text>
+  <rect class="e-mod" x="516" y="74"  width="170" height="44" rx="9"/>
+  <text x="601" y="101" text-anchor="middle" class="e-t">Sales &amp; Distribution</text>
+  <rect class="e-mod" x="320" y="134" width="170" height="44" rx="9"/>
+  <text x="405" y="161" text-anchor="middle" class="e-t">Billing / Invoicing</text>
+  <rect class="e-mod" x="516" y="134" width="170" height="44" rx="9"/>
+  <text x="601" y="161" text-anchor="middle" class="e-t">Finance accounts</text>
+  <rect class="e-mod" x="320" y="194" width="366" height="44" rx="9"/>
+  <text x="503" y="221" text-anchor="middle" class="e-t">Logistics &amp; shipping → delivery</text>
+
+  <!-- flows -->
+  <path class="e-line anim-flow" d="M184 124 H298" stroke="var(--accent)" stroke-width="2.4" fill="none" marker-end="url(#ee-arr)"/>
+  <text x="240" y="113" text-anchor="middle" class="e-s" style="fill:var(--accent)">order data →</text>
+
+  <path d="M298 184 H186" stroke="var(--d-green)" stroke-width="2.4" fill="none" marker-end="url(#ee-arr2)"/>
+  <text x="240" y="205" text-anchor="middle" class="e-s" style="fill:var(--d-green)">← confirm · invoice · tracking</text>
+</svg>

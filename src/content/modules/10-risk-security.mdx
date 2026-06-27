@@ -9,6 +9,8 @@ summary: "The risks online businesses face and the security tools that defend ag
 import Callout from "../../components/Callout.astro";
 import Figure from "../../components/Figure.astro";
 import Cryptography from "../../components/diagrams/Cryptography.astro";
+import Firewall from "../../components/diagrams/Firewall.astro";
+import DigitalSignature from "../../components/diagrams/DigitalSignature.astro";
 
 ## Overview of Risk in E-Commerce
 
@@ -45,6 +47,10 @@ real-world standards worth naming.)*
 
 A **firewall** is a security system that controls traffic between a trusted
 network and an untrusted one (like the internet) — it acts like a **gatekeeper.**
+
+<Figure caption="The firewall sits at the boundary: safe traffic passes, malicious traffic is blocked.">
+  <Firewall />
+</Figure>
 
 - **Functions:** block unwanted traffic, allow safe traffic, prevent
   unauthorised access, protect internal networks, monitor incoming/outgoing
@@ -105,6 +111,10 @@ organisation. Issued by a trusted **Certificate Authority (CA).**
 
 An electronic method that confirms the **sender's identity** and ensures the
 message **wasn't changed.**
+
+<Figure caption="Signed with the sender's private key, verified with their public key — proving authenticity, integrity and non-repudiation.">
+  <DigitalSignature />
+</Figure>
 
 - **Functions:** verify sender identity, ensure message integrity, provide
   **non-repudiation**, and make documents legally valid in many cases.

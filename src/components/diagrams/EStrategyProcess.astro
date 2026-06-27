@@ -1,0 +1,62 @@
+---
+// The e-strategy development cycle — note the loop back: it never really ends.
+---
+<svg viewBox="0 0 720 250" role="img"
+  aria-label="E-strategy steps: analyse market, pick target, choose model, build site, plan marketing and pricing, set up logistics and security, then use analytics to improve continuously.">
+  <defs>
+    <marker id="es-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+  <style>
+    .es-step { fill: var(--bg-sidebar); stroke: var(--border-strong); stroke-width: 1.5; }
+    .es-n { font-size: 13px; font-weight: 800; fill: var(--accent); }
+    .es-t { font-size: 12px; font-weight: 600; fill: var(--text); }
+    .es-line { stroke: var(--accent); stroke-width: 2; fill: none; }
+    .es-loop { stroke: var(--d-green); stroke-width: 2; fill: none; }
+  </style>
+
+  <!-- row 1 -->
+  <g>
+    <rect class="es-step" x="10"  y="30" width="150" height="56" rx="11"/>
+    <text x="26" y="52" class="es-n">1</text><text x="44" y="52" class="es-t">Analyse market</text>
+    <text x="26" y="70" class="es-t" style="fill:var(--text-soft);font-weight:500">&amp; competitors</text>
+
+    <rect class="es-step" x="200" y="30" width="150" height="56" rx="11"/>
+    <text x="216" y="52" class="es-n">2</text><text x="234" y="52" class="es-t">Target market</text>
+    <text x="216" y="70" class="es-t" style="fill:var(--text-soft);font-weight:500">+ business model</text>
+
+    <rect class="es-step" x="390" y="30" width="150" height="56" rx="11"/>
+    <text x="406" y="52" class="es-n">3</text><text x="424" y="52" class="es-t">Build website</text>
+    <text x="406" y="70" class="es-t" style="fill:var(--text-soft);font-weight:500">/ app platform</text>
+
+    <rect class="es-step" x="560" y="30" width="150" height="56" rx="11"/>
+    <text x="576" y="52" class="es-n">4</text><text x="594" y="52" class="es-t">Marketing</text>
+    <text x="576" y="70" class="es-t" style="fill:var(--text-soft);font-weight:500">&amp; pricing</text>
+  </g>
+
+  <path class="es-line" d="M160 58 H198" marker-end="url(#es-arr)"/>
+  <path class="es-line" d="M350 58 H388" marker-end="url(#es-arr)"/>
+  <path class="es-line" d="M540 58 H558" marker-end="url(#es-arr)"/>
+  <!-- down to row 2 -->
+  <path class="es-line" d="M635 86 V112" marker-end="url(#es-arr)"/>
+
+  <!-- row 2 -->
+  <g>
+    <rect class="es-step" x="560" y="116" width="150" height="56" rx="11"/>
+    <text x="576" y="138" class="es-n">5</text><text x="594" y="138" class="es-t">Logistics +</text>
+    <text x="576" y="156" class="es-t" style="fill:var(--text-soft);font-weight:500">security &amp; payment</text>
+
+    <rect class="es-step" x="285" y="116" width="170" height="56" rx="11"
+      fill="color-mix(in srgb, var(--d-green) 12%, var(--bg-elevated))" stroke="var(--d-green)"/>
+    <text x="301" y="138" class="es-n" style="fill:var(--d-green)">6</text>
+    <text x="319" y="138" class="es-t">Analytics →</text>
+    <text x="301" y="156" class="es-t" style="fill:var(--text-soft);font-weight:500">improve continuously</text>
+  </g>
+
+  <path class="es-line" d="M560 144 H457" marker-end="url(#es-arr)"/>
+
+  <!-- loop back to step 1 -->
+  <path class="es-loop" d="M285 150 C150 178 60 150 85 92" marker-end="url(#es-arr)" stroke-dasharray="5 5"/>
+  <text x="120" y="200" class="es-t" style="fill:var(--d-green)">↺ feedback loop — refine the strategy</text>
+</svg>
