@@ -1,0 +1,15 @@
+# Render Blueprint — deploys this folder as a static site.
+# Use this only if your GitHub repo has THIS folder (study-site) at its root.
+# Otherwise just use the dashboard settings in README.md.
+services:
+  - type: web
+    name: ecommerce-erp-notes
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    # Long-cache the hashed assets Astro emits; never cache the HTML.
+    headers:
+      - path: /_astro/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+    pullRequestPreviewsEnabled: true

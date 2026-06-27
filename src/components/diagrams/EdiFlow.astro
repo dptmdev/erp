@@ -1,0 +1,57 @@
+---
+// How an EDI document moves from one company's computer to another's.
+---
+<svg viewBox="0 0 720 220" role="img"
+  aria-label="EDI flow: sender application, EDI translator to standard format, network, receiver translator, receiver application.">
+  <defs>
+    <marker id="edi-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+  <style>
+    .e-box { fill: var(--bg-sidebar); stroke: var(--border-strong); stroke-width: 1.5; }
+    .e-hi { fill: var(--bg-accent-soft); stroke: var(--accent); }
+    .e-t { font-size: 13px; font-weight: 650; fill: var(--text); }
+    .e-s { font-size: 11px; fill: var(--text-soft); }
+    .e-line { stroke: var(--accent); stroke-width: 2; fill: none; }
+  </style>
+
+  <!-- Sender app -->
+  <rect class="e-box" x="6" y="60" width="120" height="74" rx="11"/>
+  <text x="66" y="92" text-anchor="middle" class="e-t">Sender's</text>
+  <text x="66" y="110" text-anchor="middle" class="e-t">application</text>
+
+  <!-- Translator out -->
+  <rect class="e-box e-hi" x="158" y="60" width="120" height="74" rx="11"/>
+  <text x="218" y="90" text-anchor="middle" class="e-t">EDI</text>
+  <text x="218" y="108" text-anchor="middle" class="e-t">translator</text>
+  <text x="218" y="124" text-anchor="middle" class="e-s">→ standard format</text>
+
+  <!-- Network -->
+  <rect class="e-box" x="310" y="60" width="100" height="74" rx="11"/>
+  <text x="360" y="92" text-anchor="middle" class="e-t">Network /</text>
+  <text x="360" y="110" text-anchor="middle" class="e-t">VAN</text>
+
+  <!-- Translator in -->
+  <rect class="e-box e-hi" x="442" y="60" width="120" height="74" rx="11"/>
+  <text x="502" y="90" text-anchor="middle" class="e-t">EDI</text>
+  <text x="502" y="108" text-anchor="middle" class="e-t">translator</text>
+  <text x="502" y="124" text-anchor="middle" class="e-s">→ readable data</text>
+
+  <!-- Receiver app -->
+  <rect class="e-box" x="594" y="60" width="120" height="74" rx="11"/>
+  <text x="654" y="92" text-anchor="middle" class="e-t">Receiver's</text>
+  <text x="654" y="110" text-anchor="middle" class="e-t">application</text>
+
+  <!-- arrows -->
+  <path class="e-line" d="M126 97 H156" marker-end="url(#edi-arrow)"/>
+  <path class="e-line" d="M278 97 H308" marker-end="url(#edi-arrow)"/>
+  <path class="e-line" d="M410 97 H440" marker-end="url(#edi-arrow)"/>
+  <path class="e-line" d="M562 97 H592" marker-end="url(#edi-arrow)"/>
+
+  <text x="360" y="30" text-anchor="middle" class="e-t" style="fill:var(--text-soft)">
+    Computer-to-computer — no paper, no manual re-typing
+  </text>
+  <text x="142" y="178" text-anchor="middle" class="e-s">e.g. purchase order</text>
+  <text x="578" y="178" text-anchor="middle" class="e-s">auto-processed</text>
+</svg>

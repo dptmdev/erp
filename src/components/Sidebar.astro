@@ -1,0 +1,54 @@
+---
+import { getCollection } from "astro:content";
+
+interface Props {
+  active?: string;
+}
+const { active } = Astro.props;
+
+const modules = (await getCollection("modules")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<aside class="sidebar" aria-label="Course navigation">
+  <a href="/" class="sidebar__brand">
+    <span class="dot">EC</span>
+    <span>E-Commerce&nbsp;&amp;&nbsp;ERP</span>
+  </a>
+
+  <nav class="sidebar__nav">
+    <a
+      href="/"
+      class="nav-link"
+      aria-current={active === undefined ? "page" : undefined}
+    >
+      <span class="num">★</span>
+      <span>Home</span>
+    </a>
+
+    <div class="nav-section-label">Modules</div>
+    {
+      modules.map((m) => (
+        <a
+          href={`/modules/${m.slug}/`}
+          class="nav-link"
+          aria-current={active === m.slug ? "page" : undefined}
+        >
+          <span class="num">{m.data.moduleLabel}</span>
+          <span>{m.data.title}</span>
+        </a>
+      ))
+    }
+
+    <div class="nav-section-label">Revision</div>
+    <a
+      href="/quick-revision/"
+      class="nav-link"
+      aria-current={active === "quick-revision" ? "page" : undefined}
+    >
+      <span class="num">⚡</span>
+      <span>Quick Revision Sheet</span>
+    </a>
+  </nav>
+</aside>

@@ -1,0 +1,13 @@
+---
+interface Props {
+  type?: "key" | "exam" | "tip";
+}
+const { type = "key" } = Astro.props;
+const icons = { key: "🔑", exam: "📝", tip: "💡" };
+const labels = { key: "Key point", exam: "Exam tip", tip: "Remember" };
+---
+
+<aside class={`callout callout--${type}`} role="note" aria-label={labels[type]}>
+  <span class="callout__icon" aria-hidden="true">{icons[type]}</span>
+  <div><slot /></div>
+</aside>

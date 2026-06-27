@@ -1,0 +1,87 @@
+---
+order: 7
+moduleLabel: "8"
+lectures: "1 L"
+title: "E-Payment Mechanism"
+summary: "Paying electronically — card systems, e-cheque, e-cash, plus threats and protections."
+---
+
+import Callout from "../../components/Callout.astro";
+import Figure from "../../components/Figure.astro";
+import PaymentFlow from "../../components/diagrams/PaymentFlow.astro";
+
+## What is E-Payment?
+
+**E-payment** means making or receiving payments **electronically** instead of
+using cash — used in online shopping, bill payment, money transfer and digital
+transactions.
+
+## Payment through Card System
+
+The most common e-payment method.
+
+- **Credit card** — buy now, pay later.
+- **Debit card** — money deducted directly from your bank account.
+- **Smart card** — a chip-based card with stored value or data.
+
+<Figure caption="A card payment: the gateway forwards card details to the bank, which approves or rejects, then money settles to the merchant.">
+  <PaymentFlow />
+</Figure>
+
+**How it works:** customer enters card details → payment gateway checks them →
+bank approves or rejects → money is transferred securely.
+
+**Advantages:** fast, convenient, widely accepted. **Disadvantages:** risk of
+card theft/misuse, so security is essential.
+
+## E-Cheque
+
+The **electronic version of a paper cheque** — it works like a normal cheque but
+is signed electronically and processed digitally through the banking system.
+
+- **Features:** signed electronically, sent over secure networks, faster than
+  paper, suited to business payments.
+- **Advantages:** less paperwork, saves time, easy to track and process.
+
+## E-Cash
+
+**Digital money** used for electronic transactions — works like cash in digital
+form, good for small online payments (micropayments).
+
+- **Features:** stored electronically, transferred quickly, ideal for online and
+  mobile purchases.
+- **Advantages:** quick payment, no need to carry physical cash.
+
+## E-Payment Threats
+
+| Threat | What happens |
+| --- | --- |
+| Hacking | Unauthorised access to payment data |
+| Phishing | Fake sites/messages steal information |
+| Card fraud | Misuse of stolen card details |
+| Identity theft | Stealing personal & banking info |
+| Malware | Harmful software attacks devices/systems |
+| Data breach | Confidential payment data leaked |
+
+## Protections Against Threats
+
+- **Encryption** — protects data during transfer.
+- **Secure payment gateway** — ensures safe processing.
+- **OTP / two-factor authentication** — extra layer of security.
+- **CVV & PIN protection** — prevents card misuse.
+- **Firewalls & antivirus** — block attacks.
+- **HTTPS / SSL** — secures the payment website.
+- **User awareness** — never share passwords or OTPs.
+
+<Callout type="exam">
+**One-line answer:** E-payment means paying electronically using cards,
+e-cheques and e-cash, secured by encryption, OTP and secure gateways against
+fraud.
+</Callout>
+
+## Quick Revision
+
+- **Card system** = credit / debit / smart card.
+- **E-cheque** = digital cheque · **E-cash** = digital money.
+- **Threats** = hacking, phishing, fraud, identity theft, malware, data breach.
+- **Protections** = encryption, OTP/2FA, secure gateways, HTTPS, firewalls.

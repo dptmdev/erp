@@ -1,0 +1,53 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const modules = (await getCollection("modules")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const first = modules[0];
+---
+
+<BaseLayout title="E-Commerce & ERP Notes">
+  <div class="reading">
+    <section class="hero">
+      <h1>E-Commerce &amp; ERP</h1>
+      <p>
+        Clean, exam-focused study notes for the full syllabus — simple language,
+        the details you need, and small diagrams to make the tricky concepts click.
+      </p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href={`/modules/${first.slug}/`}>
+          Start with Module 1 →
+        </a>
+        <a class="btn" href="/quick-revision/">⚡ Quick revision sheet</a>
+      </div>
+    </section>
+
+    <h2 style="text-align:center;border:none;">All Modules</h2>
+    <div class="card-grid">
+      {
+        modules.map((m) => (
+          <a class="card" href={`/modules/${m.slug}/`}>
+            <span class="num">
+              MODULE {m.data.moduleLabel} · {m.data.lectures}
+            </span>
+            <div class="ttl">{m.data.title}</div>
+            <p class="desc">{m.data.summary}</p>
+          </a>
+        ))
+      }
+    </div>
+
+    <aside class="callout callout--tip" style="margin-top:2.5rem;">
+      <span class="callout__icon" aria-hidden="true">📖</span>
+      <div>
+        <strong>How to use this site.</strong> Read top-to-bottom for full
+        understanding, then come back to the
+        <a href="/quick-revision/">Quick Revision Sheet</a> the night before
+        the exam. Use the menu (top-left on mobile) to jump between modules, and
+        the 🌙 / ☀️ button to switch between dark and light reading modes.
+      </div>
+    </aside>
+  </div>
+</BaseLayout>

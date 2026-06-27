@@ -1,0 +1,16 @@
+{
+  "name": "ecommerce-erp-notes",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Study notes website for E-Commerce & ERP exam",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^4.16.18",
+    "@astrojs/mdx": "^3.1.9"
+  }
+}

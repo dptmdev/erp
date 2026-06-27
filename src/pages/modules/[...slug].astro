@@ -1,0 +1,20 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import ModuleLayout from "../../layouts/ModuleLayout.astro";
+
+export async function getStaticPaths() {
+  const modules = await getCollection("modules");
+  return modules.map((module) => ({
+    params: { slug: module.slug },
+    props: { module },
+  }));
+}
+
+type Props = { module: CollectionEntry<"modules"> };
+const { module } = Astro.props;
+const { Content } = await module.render();
+---
+
+<ModuleLayout module={module}>
+  <Content />
+</ModuleLayout>

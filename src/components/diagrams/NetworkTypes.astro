@@ -1,0 +1,48 @@
+---
+// Internet vs Intranet vs Extranet — three scopes of access.
+---
+<svg viewBox="0 0 720 250" role="img"
+  aria-label="Internet is public for everyone, intranet is private for employees, extranet adds selected partners.">
+  <style>
+    .nt-box { fill: var(--bg-sidebar); stroke: var(--border-strong); stroke-width: 1.5; }
+    .nt-title { font-size: 17px; font-weight: 700; fill: var(--text); }
+    .nt-sub { font-size: 12.5px; fill: var(--text-soft); }
+    .nt-icon { fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+
+  <!-- Internet -->
+  <g>
+    <rect class="nt-box" x="8" y="20" width="220" height="210" rx="14"/>
+    <circle cx="118" cy="78" r="26" class="nt-icon" style="stroke:var(--d-blue)"/>
+    <path d="M92 78h52M118 52v52M97 62c14 10 28 10 42 0M97 94c14-10 28-10 42 0"
+      class="nt-icon" style="stroke:var(--d-blue)"/>
+    <text x="118" y="142" text-anchor="middle" class="nt-title">Internet</text>
+    <text x="118" y="166" text-anchor="middle" class="nt-sub">Public network</text>
+    <text x="118" y="186" text-anchor="middle" class="nt-sub">Open to everyone</text>
+    <text x="118" y="210" text-anchor="middle" class="nt-sub">Shopping, payments, ads</text>
+  </g>
+
+  <!-- Intranet -->
+  <g>
+    <rect class="nt-box" x="250" y="20" width="220" height="210" rx="14"/>
+    <rect x="334" y="52" width="52" height="52" rx="6" class="nt-icon" style="stroke:var(--d-green)"/>
+    <path d="M346 104V72M360 104V72M374 104V72M348 64h6M362 64h6" class="nt-icon" style="stroke:var(--d-green)"/>
+    <text x="360" y="142" text-anchor="middle" class="nt-title">Intranet</text>
+    <text x="360" y="166" text-anchor="middle" class="nt-sub">Private internal network</text>
+    <text x="360" y="186" text-anchor="middle" class="nt-sub">Employees only</text>
+    <text x="360" y="210" text-anchor="middle" class="nt-sub">Internal docs &amp; portals</text>
+  </g>
+
+  <!-- Extranet -->
+  <g>
+    <rect class="nt-box" x="492" y="20" width="220" height="210" rx="14"/>
+    <rect x="560" y="52" width="44" height="52" rx="6" class="nt-icon" style="stroke:var(--d-purple)"/>
+    <circle cx="636" cy="66" r="9" class="nt-icon" style="stroke:var(--d-amber)"/>
+    <path d="M604 80h22" class="nt-icon" style="stroke:var(--d-amber); stroke-dasharray:3 4"/>
+    <path d="M628 86c0 6 4 10 8 10s8-4 8-10" class="nt-icon" style="stroke:var(--d-amber)"/>
+    <text x="602" y="142" text-anchor="middle" class="nt-title">Extranet</text>
+    <text x="602" y="166" text-anchor="middle" class="nt-sub">Intranet + limited outside</text>
+    <text x="602" y="186" text-anchor="middle" class="nt-sub">Selected partners</text>
+    <text x="602" y="210" text-anchor="middle" class="nt-sub">Suppliers, dealers, B2B</text>
+  </g>
+</svg>

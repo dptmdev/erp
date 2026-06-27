@@ -1,0 +1,55 @@
+---
+// Supply chain flow + where planning (SCP) and execution (SCE) sit.
+---
+<svg viewBox="0 0 720 250" role="img"
+  aria-label="Supply chain: supplier, manufacturer, warehouse, retailer, customer. Planning happens before; execution carries it out.">
+  <defs>
+    <marker id="sc-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="var(--text-faint)"/>
+    </marker>
+  </defs>
+  <style>
+    .s-node { fill: var(--bg-sidebar); stroke: var(--border-strong); stroke-width: 1.5; }
+    .s-t { font-size: 13px; font-weight: 650; fill: var(--text); }
+    .s-flow { stroke: var(--text-faint); stroke-width: 2; fill: none; }
+    .s-band { font-size: 12.5px; font-weight: 700; }
+    .s-bandsub { font-size: 11px; fill: var(--text-soft); }
+  </style>
+
+  <!-- nodes -->
+  <g>
+    <rect class="s-node" x="8"   y="95" width="116" height="56" rx="11"/>
+    <text x="66"  y="128" text-anchor="middle" class="s-t">Supplier</text>
+    <rect class="s-node" x="156" y="95" width="116" height="56" rx="11"/>
+    <text x="214" y="128" text-anchor="middle" class="s-t">Manufacturer</text>
+    <rect class="s-node" x="304" y="95" width="116" height="56" rx="11"/>
+    <text x="362" y="128" text-anchor="middle" class="s-t">Warehouse</text>
+    <rect class="s-node" x="452" y="95" width="116" height="56" rx="11"/>
+    <text x="510" y="128" text-anchor="middle" class="s-t">Retailer</text>
+    <rect class="s-node" x="600" y="95" width="116" height="56" rx="11"
+      fill="var(--bg-accent-soft)" stroke="var(--accent)"/>
+    <text x="658" y="128" text-anchor="middle" class="s-t">Customer</text>
+  </g>
+
+  <!-- flow arrows -->
+  <path class="s-flow" d="M124 123 H154" marker-end="url(#sc-arrow)"/>
+  <path class="s-flow" d="M272 123 H302" marker-end="url(#sc-arrow)"/>
+  <path class="s-flow" d="M420 123 H450" marker-end="url(#sc-arrow)"/>
+  <path class="s-flow" d="M568 123 H598" marker-end="url(#sc-arrow)"/>
+
+  <text x="360" y="40" text-anchor="middle" class="s-t" style="fill:var(--text-soft)">
+    Flow of goods, information &amp; money →
+  </text>
+
+  <!-- SCP band -->
+  <rect x="8" y="178" width="340" height="50" rx="10"
+    fill="color-mix(in srgb, var(--d-blue) 12%, var(--bg-elevated))" stroke="var(--d-blue)" stroke-width="1.4"/>
+  <text x="178" y="200" text-anchor="middle" class="s-band" fill="var(--d-blue)">SCP — Planning</text>
+  <text x="178" y="218" text-anchor="middle" class="s-bandsub">forecast demand, inventory &amp; distribution</text>
+
+  <!-- SCE band -->
+  <rect x="376" y="178" width="340" height="50" rx="10"
+    fill="color-mix(in srgb, var(--d-green) 12%, var(--bg-elevated))" stroke="var(--d-green)" stroke-width="1.4"/>
+  <text x="546" y="200" text-anchor="middle" class="s-band" fill="var(--d-green)">SCE — Execution</text>
+  <text x="546" y="218" text-anchor="middle" class="s-bandsub">order, warehouse, ship, track, return</text>
+</svg>

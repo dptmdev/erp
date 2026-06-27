@@ -1,0 +1,55 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import BaseLayout from "./BaseLayout.astro";
+
+interface Props {
+  module: CollectionEntry<"modules">;
+}
+const { module } = Astro.props;
+const { data } = module;
+
+const all = (await getCollection("modules")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const idx = all.findIndex((m) => m.slug === module.slug);
+const prev = idx > 0 ? all[idx - 1] : null;
+const next = idx < all.length - 1 ? all[idx + 1] : null;
+---
+
+<BaseLayout title={data.title} description={data.summary} active={module.slug}>
+  <article class="reading">
+    <header class="module-head">
+      <div class="tags">
+        <span class="tag">Module {data.moduleLabel}</span>
+        <span class="tag tag--muted">{data.lectures}</span>
+      </div>
+      <h1>{data.title}</h1>
+      <p class="lede">{data.summary}</p>
+    </header>
+
+    <slot />
+
+    <nav class="prevnext" aria-label="Module navigation">
+      {
+        prev ? (
+          <a href={`/modules/${prev.slug}/`} class="prev">
+            <span class="dir">← Previous</span>
+            <span class="ttl">{prev.data.title}</span>
+          </a>
+        ) : (
+          <span class="placeholder" />
+        )
+      }
+      {
+        next ? (
+          <a href={`/modules/${next.slug}/`} class="next">
+            <span class="dir">Next →</span>
+            <span class="ttl">{next.data.title}</span>
+          </a>
+        ) : (
+          <span class="placeholder" />
+        )
+      }
+    </nav>
+  </article>
+</BaseLayout>

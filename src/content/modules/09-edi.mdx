@@ -1,0 +1,111 @@
+---
+order: 9
+moduleLabel: "10"
+lectures: "2 L"
+title: "Electronic Data Interchange (EDI)"
+summary: "Computer-to-computer exchange of business documents — benefits, model, protocols and encryption."
+---
+
+import Callout from "../../components/Callout.astro";
+import Figure from "../../components/Figure.astro";
+import EdiFlow from "../../components/diagrams/EdiFlow.astro";
+import Cryptography from "../../components/diagrams/Cryptography.astro";
+
+## Meaning of EDI
+
+**EDI (Electronic Data Interchange)** is the **computer-to-computer exchange of
+business documents in a standard electronic format** — without paper. Instead of
+posting or emailing invoices and purchase orders, companies send them directly
+from one computer system to another.
+
+*A retailer sends an electronic purchase order; the supplier's computer reads it
+automatically — no human re-typing.*
+
+## Benefits of EDI
+
+- **Saves time** — documents sent instantly.
+- **Reduces paperwork** — no printed forms.
+- **Fewer errors** — automatic transfer avoids manual mistakes.
+- **Lower cost** — saves printing, postage and labour.
+- **Faster processing** — orders, invoices and payments move quickly.
+- **Better business relations & efficiency** — handle more transactions in less
+  time.
+
+## Core Concepts
+
+- **Standard format** — a common format so different computers understand each
+  other.
+- **Business documents** — purchase orders, invoices, shipping notices, payment
+  requests, stock reports.
+- **Computer-to-computer** — works automatically with little human help.
+- **Trading partners** — the companies that exchange EDI documents.
+- **EDI translator** — software that converts business data into EDI format and
+  back.
+
+## Applications
+
+Retail (purchase orders), banking (financial data), logistics (shipping
+notices), manufacturing (material orders), healthcare (claims), government (tax &
+customs), wholesale (bulk orders).
+
+## EDI Model
+
+<Figure caption="The EDI model: sender app → translator (to standard format) → network → translator (back to readable) → receiver app.">
+  <EdiFlow />
+</Figure>
+
+**Flow:** business creates a document → EDI software converts it to standard
+format → it travels over the network → the receiver's EDI system reads and
+converts it → the document is processed automatically.
+
+**Components:** sender · receiver · EDI translator · communication network ·
+standard document format.
+
+## Protocols in EDI
+
+Protocols are the **rules and standards** for exchanging EDI documents so that
+different systems can communicate.
+
+### UN/EDIFACT
+**United Nations EDI for Administration, Commerce and Transport** — the
+**international** EDI standard, used worldwide across trade, transport and
+administration; supports many document types. Ideal for global business because
+companies in different countries share one standard. *(GTDI was an earlier
+European trade-data standard that fed into EDIFACT.)*
+
+### ANSI X-12
+The popular EDI standard used mainly in **North America**, developed by the
+American National Standards Institute; common in retail, finance and logistics.
+
+<Callout type="exam">
+The contrast they love: **EDIFACT is international; ANSI X-12 is mainly US &
+Canada.**
+</Callout>
+
+## Data Encryption in EDI
+
+EDI carries business and financial data, so it must be protected in transit.
+**Encryption** converts readable data into coded form so unauthorised people
+can't understand it — protecting documents, preventing hacking and building
+trust between partners.
+
+<Figure caption="DES uses one shared key; RSA uses a public key to encrypt and a private key to decrypt.">
+  <Cryptography />
+</Figure>
+
+### DES — Data Encryption Standard
+A **symmetric** method: the **same key** encrypts and decrypts. Simple and fast,
+but an older standard considered **less secure** by modern measures.
+
+### RSA
+A widely used **public-key (asymmetric)** method: two keys — a **public key**
+encrypts, a **private key** decrypts. More secure, and the basis of digital
+signatures and secure online communication.
+
+## Quick Revision
+
+- **EDI** = electronic exchange of business documents in a standard format;
+  fast, cheap, accurate, paperless.
+- **Components** = sender, receiver, translator, network, standard format.
+- **EDIFACT** = international · **ANSI X-12** = North America.
+- **DES** = symmetric (one key) · **RSA** = asymmetric (public + private key).

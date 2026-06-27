@@ -1,0 +1,60 @@
+---
+// ERP = one shared central database with modules around it.
+---
+<svg viewBox="0 0 560 420" role="img"
+  aria-label="ERP modules — Finance, Manufacturing, HR, Materials, Sales and Distribution, Quality, Plant Maintenance — all connected to one central shared database.">
+  <defs>
+    <marker id="erp-dot" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="5" markerHeight="5">
+      <circle cx="3" cy="3" r="2.4" fill="var(--accent)"/>
+    </marker>
+  </defs>
+  <style>
+    .h-mod { fill: var(--bg-sidebar); stroke: var(--border-strong); stroke-width: 1.5; }
+    .h-t { font-size: 13px; font-weight: 650; fill: var(--text); }
+    .h-spoke { stroke: var(--accent); stroke-width: 1.6; opacity: 0.55; }
+    .h-core { fill: var(--bg-accent-soft); stroke: var(--accent); stroke-width: 2.2; }
+    .h-coret { font-size: 14px; font-weight: 800; fill: var(--accent); }
+    .h-corets { font-size: 11px; fill: var(--text-soft); }
+  </style>
+
+  <!-- spokes first (under boxes) -->
+  <g class="h-spoke">
+    <line x1="280" y1="210" x2="110" y2="70"/>
+    <line x1="280" y1="210" x2="450" y2="70"/>
+    <line x1="280" y1="210" x2="70"  y2="210"/>
+    <line x1="280" y1="210" x2="490" y2="210"/>
+    <line x1="280" y1="210" x2="110" y2="350"/>
+    <line x1="280" y1="210" x2="450" y2="350"/>
+    <line x1="280" y1="210" x2="280" y2="378"/>
+  </g>
+
+  <!-- central DB -->
+  <circle cx="280" cy="210" r="58" class="h-core"/>
+  <text x="280" y="203" text-anchor="middle" class="h-coret">Central</text>
+  <text x="280" y="222" text-anchor="middle" class="h-coret">database</text>
+  <text x="280" y="240" text-anchor="middle" class="h-corets">shared by all</text>
+
+  <!-- modules -->
+  <g>
+    <rect class="h-mod" x="40"  y="44"  width="140" height="48" rx="11"/>
+    <text x="110" y="73" text-anchor="middle" class="h-t">Finance</text>
+
+    <rect class="h-mod" x="380" y="44"  width="140" height="48" rx="11"/>
+    <text x="450" y="73" text-anchor="middle" class="h-t">Manufacturing</text>
+
+    <rect class="h-mod" x="0"   y="186" width="140" height="48" rx="11"/>
+    <text x="70"  y="215" text-anchor="middle" class="h-t">Human Resources</text>
+
+    <rect class="h-mod" x="420" y="186" width="140" height="48" rx="11"/>
+    <text x="490" y="215" text-anchor="middle" class="h-t">Materials Mgmt</text>
+
+    <rect class="h-mod" x="40"  y="328" width="140" height="48" rx="11"/>
+    <text x="110" y="357" text-anchor="middle" class="h-t">Plant Maint.</text>
+
+    <rect class="h-mod" x="380" y="328" width="140" height="48" rx="11"/>
+    <text x="450" y="357" text-anchor="middle" class="h-t">Sales &amp; Distrib.</text>
+
+    <rect class="h-mod" x="210" y="372" width="140" height="44" rx="11"/>
+    <text x="280" y="399" text-anchor="middle" class="h-t">Quality Mgmt</text>
+  </g>
+</svg>

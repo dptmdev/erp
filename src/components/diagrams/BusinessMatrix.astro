@@ -1,0 +1,46 @@
+---
+// 2x2 matrix of e-commerce models by who sells to whom.
+---
+<svg viewBox="0 0 560 380" role="img"
+  aria-label="A 2 by 2 grid: rows are seller Business or Consumer, columns are buyer Business or Consumer, giving B2B, B2C, C2B, C2C.">
+  <style>
+    .m-cell { stroke: var(--border-strong); stroke-width: 1.5; }
+    .m-code { font-size: 30px; font-weight: 800; }
+    .m-desc { font-size: 13px; fill: var(--text-soft); }
+    .m-ex { font-size: 12px; fill: var(--text-faint); }
+    .m-axis { font-size: 14px; font-weight: 700; fill: var(--text); }
+    .m-axis-sub { font-size: 12px; fill: var(--text-soft); }
+  </style>
+
+  <!-- axis labels -->
+  <text x="305" y="24" text-anchor="middle" class="m-axis">BUYER →</text>
+  <text x="200" y="48" text-anchor="middle" class="m-axis-sub">Business</text>
+  <text x="410" y="48" text-anchor="middle" class="m-axis-sub">Consumer</text>
+  <text x="22" y="200" text-anchor="middle" class="m-axis" transform="rotate(-90 22 200)">SELLER →</text>
+  <text x="52" y="150" text-anchor="middle" class="m-axis-sub" transform="rotate(-90 52 150)">Business</text>
+  <text x="52" y="300" text-anchor="middle" class="m-axis-sub" transform="rotate(-90 52 300)">Consumer</text>
+
+  <!-- B2B -->
+  <rect class="m-cell" x="100" y="60" width="200" height="140" rx="12" fill="var(--bg-accent-soft)"/>
+  <text x="200" y="118" text-anchor="middle" class="m-code" fill="var(--d-blue)">B2B</text>
+  <text x="200" y="148" text-anchor="middle" class="m-desc">Business → Business</text>
+  <text x="200" y="172" text-anchor="middle" class="m-ex">Wholesaler to retailer</text>
+
+  <!-- B2C -->
+  <rect class="m-cell" x="310" y="60" width="200" height="140" rx="12" fill="color-mix(in srgb, var(--d-green) 12%, var(--bg-elevated))"/>
+  <text x="410" y="118" text-anchor="middle" class="m-code" fill="var(--d-green)">B2C</text>
+  <text x="410" y="148" text-anchor="middle" class="m-desc">Business → Consumer</text>
+  <text x="410" y="172" text-anchor="middle" class="m-ex">Amazon, Flipkart</text>
+
+  <!-- C2B -->
+  <rect class="m-cell" x="100" y="210" width="200" height="140" rx="12" fill="color-mix(in srgb, var(--d-amber) 12%, var(--bg-elevated))"/>
+  <text x="200" y="268" text-anchor="middle" class="m-code" fill="var(--d-amber)">C2B</text>
+  <text x="200" y="298" text-anchor="middle" class="m-desc">Consumer → Business</text>
+  <text x="200" y="322" text-anchor="middle" class="m-ex">Freelancer to company</text>
+
+  <!-- C2C -->
+  <rect class="m-cell" x="310" y="210" width="200" height="140" rx="12" fill="color-mix(in srgb, var(--d-purple) 12%, var(--bg-elevated))"/>
+  <text x="410" y="268" text-anchor="middle" class="m-code" fill="var(--d-purple)">C2C</text>
+  <text x="410" y="298" text-anchor="middle" class="m-desc">Consumer → Consumer</text>
+  <text x="410" y="322" text-anchor="middle" class="m-ex">OLX, used goods</text>
+</svg>

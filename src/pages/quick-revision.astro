@@ -1,0 +1,107 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Quick Revision Sheet"
+  description="Last-minute one-line revision points for the whole E-Commerce & ERP syllabus."
+  active="quick-revision"
+>
+  <article class="reading">
+    <header class="module-head">
+      <div class="tags">
+        <span class="tag">⚡ Revision</span>
+        <span class="tag tag--muted">whole syllabus</span>
+      </div>
+      <h1>Quick Revision Sheet</h1>
+      <p class="lede">
+        The night-before summary — one or two lines per topic. Read a module
+        fully first, then use this to lock it in.
+      </p>
+    </header>
+
+    <h2>1 · Introduction & Cyber Laws</h2>
+    <ul>
+      <li><strong>E-commerce</strong> = buying/selling/exchanging over networks. Types: B2B, B2C, C2C, C2B, e-governance.</li>
+      <li>Advantages: reach, convenience, low cost, personalisation. Disadvantages: trust, no physical inspection, tech dependence, logistics cost.</li>
+      <li>Threats: data breach, fraud, malware, DoS, supply-chain, reputation.</li>
+      <li>KPIs: conversion rate, AOV, CAC, LTV.</li>
+      <li>Cyber law (India: <strong>IT Act 2000</strong>) covers digital signatures, cybercrime, intermediary liability, data protection.</li>
+    </ul>
+
+    <h2>2 · Technologies</h2>
+    <ul>
+      <li><strong>Internet</strong> = public · <strong>Intranet</strong> = private internal · <strong>Extranet</strong> = limited outside access.</li>
+      <li><strong>EDI</strong> = computer-to-computer document exchange. <strong>WAP</strong> = wireless web access.</li>
+      <li><strong>M-commerce</strong> = commerce on mobile; <strong>web security</strong> via SSL/TLS, 2FA, firewalls.</li>
+      <li>Infrastructure = hardware + software + network + people + security + logistics.</li>
+    </ul>
+
+    <h2>3 · Business Models</h2>
+    <ul>
+      <li><strong>B2B</strong> few buyers, large orders, negotiation; <strong>B2C</strong> many buyers, small orders, promotion.</li>
+      <li><strong>C2B</strong> consumer → business (freelancing); <strong>C2C</strong> consumer → consumer (resale).</li>
+      <li><strong>E-governance</strong> = G2C, G2B, G2G, G2E. (B2G ≠ G2B — watch direction.)</li>
+    </ul>
+
+    <h2>4 · E-Strategy</h2>
+    <ul>
+      <li>= online business planning. Parts: market analysis, target market, website, marketing, pricing, delivery, security, analytics.</li>
+      <li>Approaches: cost leadership, differentiation, focus, innovation, partnership.</li>
+    </ul>
+
+    <h2>5 &amp; 6 · The Four C's</h2>
+    <ul>
+      <li><strong>Convergence</strong> = technologies/media merge (technological, media, network, device).</li>
+      <li><strong>Collaborative computing</strong> = work together online; CAD designs, simultaneous collaboration, secured by access control.</li>
+      <li><strong>Content management</strong> = create → organise → publish via CMS; + partnerships, repositories, providers, traffic mgmt, content marketing.</li>
+      <li><strong>Call center</strong> = inbound/outbound/blended support; <strong>CPE</strong> = equipment at customer's location.</li>
+    </ul>
+
+    <h2>7 · Supply Chain Management</h2>
+    <ul>
+      <li><strong>SCM</strong> = flow of goods, money, info supplier → customer.</li>
+      <li><strong>SCP</strong> = planning what to do; <strong>SCE</strong> = doing it (order → warehouse → transport → track → return).</li>
+      <li>Internet effect = more customer power, transparency, fewer middlemen.</li>
+    </ul>
+
+    <h2>8 · E-Payment</h2>
+    <ul>
+      <li>Card (credit/debit/smart), <strong>e-cheque</strong> (digital cheque), <strong>e-cash</strong> (digital money).</li>
+      <li>Threats: hacking, phishing, card fraud, identity theft, malware. Protections: encryption, OTP/2FA, secure gateway, HTTPS.</li>
+    </ul>
+
+    <h2>9 · E-Marketing</h2>
+    <ul>
+      <li><strong>Home-shopping</strong> = buy from home; <strong>e-marketing</strong> = digital media (SEO, social, email, ads); <strong>tele-marketing</strong> = phone (inbound/outbound).</li>
+    </ul>
+
+    <h2>10 · EDI</h2>
+    <ul>
+      <li>Components: sender, receiver, translator, network, standard format.</li>
+      <li><strong>EDIFACT</strong> = international; <strong>ANSI X-12</strong> = North America.</li>
+      <li><strong>DES</strong> = symmetric (one key); <strong>RSA</strong> = asymmetric (public + private key).</li>
+    </ul>
+
+    <h2>11 · Risk & Security</h2>
+    <ul>
+      <li>Goals (C-I-A-N): Confidentiality, Integrity, Authentication, Non-repudiation.</li>
+      <li><strong>Firewall</strong> blocks access · <strong>cryptography</strong> codes data · <strong>key management</strong> protects keys · <strong>passwords/2FA</strong> control access.</li>
+      <li><strong>Digital certificate</strong> = identity proof (from a CA); <strong>digital signature</strong> = sender + integrity (private key signs, public key verifies).</li>
+    </ul>
+
+    <h2>12 · ERP</h2>
+    <ul>
+      <li><strong>ERP</strong> = integrated business software on one shared database.</li>
+      <li>Modules: Finance, Manufacturing, HR, Plant Maintenance, Materials, Quality, Sales & Distribution.</li>
+      <li>Vendors: SAP, Oracle, PeopleSoft, BAAN, JD Edwards.</li>
+      <li><strong>EAI</strong> = link apps; <strong>ERP + e-commerce</strong> = back-end + front-end; future = cloud, mobile, AI, analytics.</li>
+    </ul>
+
+    <aside class="callout callout--tip" style="margin-top:2.5rem;">
+      <span class="callout__icon" aria-hidden="true">🍀</span>
+      <div>You've got this. Read each module fully at least once, then revise from
+      this sheet. Good luck in the exam!</div>
+    </aside>
+  </article>
+</BaseLayout>
